@@ -1,0 +1,66 @@
+﻿@model PeopleManagement.Models.Account
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Account</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AccountNumber)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AccountNumber)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.OutstandingBalance)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.OutstandingBalance)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Person)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Person.IdNumber)
+        </dd>
+    </dl>
+    <hr />
+    <h4>Transactions</h4>
+    <p>
+        <a asp-controller="Transactions" asp-action="Create" asp-route-accountCode="@Model.Code" class="btn btn-info">Add New Transaction</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Transaction Date</th>
+                <th>Amount</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var trans in Model.Transactions)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => trans.TransactionDate)</td>
+                    <td>@Html.DisplayFor(modelItem => trans.Amount)</td>
+                    <td>@Html.DisplayFor(modelItem => trans.Description)</td>
+                    <td>
+                        @* Edit and Delete links *@
+                        <a asp-controller="Transactions" asp-action="Edit" asp-route-id="@trans.Code">Edit</a> |
+                        <a asp-controller="Transactions" asp-action="Delete" asp-route-id="@trans.Code">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Code">Edit</a>
+    <a asp-controller="Accounts" asp-action="Delete" asp-route-id="@Model?.Code">Delete</a>
+</div>

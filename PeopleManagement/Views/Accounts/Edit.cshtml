@@ -1,0 +1,61 @@
+﻿@model PeopleManagement.Models.Account
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Account</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Code" />
+            <input type="hidden" asp-for="PersonCode" />
+
+            @*hidden field for the balance to ensure its value is not lost when we save. *@
+            <input type="hidden" asp-for="OutstandingBalance" />
+
+            <div class="form-group">
+                <label asp-for="AccountNumber" class="control-label"></label>
+                <input asp-for="AccountNumber" class="form-control" />
+                <span asp-validation-for="AccountNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OutstandingBalance" class="control-label"></label>
+                @* displays the balance as read-only text instead of an input box. *@
+                <div class="form-control-plaintext">
+                    @Html.DisplayFor(model => model.OutstandingBalance)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AccountStatus" class="control-label"></label>
+                @* creates a dropdown list for the status. *@
+                <select asp-for="AccountStatus" class="form-control">
+                    <option value="Open">Open</option>
+                    <option value="Closed">Closed</option>
+                </select>
+                <span asp-validation-for="AccountStatus" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Persons" asp-action="Details" asp-route-id="@Model.PersonCode">Back to Person Details</a>
+</div>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
